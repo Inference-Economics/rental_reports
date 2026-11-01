@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toronto rental report, October 2026 | Inference Economics</title>
+  <meta name="description" content="Median asking rents for Toronto rental listings in October 2026, by number of bedrooms, with trends, a three-month outlook and income benchmarks." />
+  <meta property="og:title" content="Toronto rental report, October 2026" />
+  <meta property="og:description" content="Median asking rents for Toronto rental listings in October 2026, by number of bedrooms, with trends, a three-month outlook and income benchmarks." />
+  <meta property="og:site_name" content="Inference Economics" />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#0066cc" />
+  <meta name="generator" content="inference-economics-report/2" />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Inference-Economics/rental_reports/main/assets/logo-symbol?raw=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+  <style>
+:root {
+  /* Brand, taken from inference-economics.com */
+  --brand: #0066cc;
+  --brand-deep: #004f9e;
+  --brand-wash: #eaf2fb;
+  --indigo: #660099;
+  --charcoal: #414042;
+  --ink: #1a1b1f;
+  --muted: #64656b;
+  --faint: #8c8d93;
+  --smoke: #f3f3f3;
+  --paper: #ffffff;
+  --line: rgba(26, 27, 31, 0.10);
+  --line-strong: rgba(26, 27, 31, 0.18);
+  --up: #1d7a3a;
+  --down: #b8323f;
+
+  --font-display: arboria, "Outfit", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Avenir LT Std", "Avenir Next", Avenir, "Figtree", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1200px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--brand-deep); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: var(--gutter); top: -48px;
+  background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px;
+  font-size: 14px; z-index: 10; transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 12px; color: #fff; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Top bar */
+.topbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.topbar .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 72px;
+}
+.topbar img { height: 34px; width: auto; }
+.topbar nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.topbar nav a {
+  color: var(--muted); text-decoration: none;
+  font-family: var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12.5px;
+  transition: color 0.2s var(--ease);
+}
+.topbar nav a:hover { color: var(--brand); }
+.topbar .issue { font-family: var(--font-mono); font-size: 12px; color: var(--faint); letter-spacing: 0; text-transform: none; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-bottom: 2px solid #cddcee; }
+.hero > .wrap {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 88px); align-items: end;
+  padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(36px, 5vw, 56px);
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
+  font-family: var(--font-display); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand);
+}
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--brand); }
+.hero h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(42px, 6.4vw, 76px); line-height: 0.98; letter-spacing: -0.03em;
+}
+.hero h1 span { display: block; color: var(--charcoal); font-weight: 300; }
+.lede {
+  margin: 26px 0 0; max-width: 54ch; font-size: 18px; line-height: 1.6; color: var(--charcoal);
+  text-wrap: pretty;
+}
+.lede strong { color: var(--ink); font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.meta li { display: flex; gap: 8px; }
+.meta b { font-weight: 500; color: var(--ink); }
+
+.headline-figure {
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--brand);
+  border-radius: 4px 4px 14px 14px; padding: 28px 28px 24px;
+  box-shadow: 0 24px 48px -28px rgba(0, 51, 102, 0.28);
+}
+.headline-figure .label { margin: 0; font-size: 13px; color: var(--muted); }
+.headline-figure .big {
+  margin: 6px 0 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(48px, 5.4vw, 64px); line-height: 1; letter-spacing: -0.035em;
+}
+.headline-figure .big small { font-size: 0.42em; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.changes { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 28px; margin: 22px 0 0; }
+.changes dt { font-size: 12px; color: var(--muted); }
+.changes dd { margin: 0; font-weight: 600; font-size: 15px; }
+.headline-figure .range { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+.horizon { line-height: 0; }
+.horizon .wrap { display: flex; justify-content: flex-end; }
+.skyline {
+  /* Stands on the hero's bottom rule, clear of the headline panel. */
+  display: block; height: var(--sky-h, 140px); width: auto; max-width: 100%;
+  margin-right: clamp(0px, 2vw, 24px); pointer-events: none;
+}
+
+/* Change values */
+.chg { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chg::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 5px; vertical-align: 2px; border: 4px solid transparent; }
+.chg.up { color: var(--up); }
+.chg.up::before { border-bottom: 6px solid currentColor; border-top: 0; }
+.chg.down { color: var(--down); }
+.chg.down::before { border-top: 6px solid currentColor; border-bottom: 0; }
+.chg.flat { color: var(--muted); }
+.chg.flat::before { width: 7px; height: 2px; border: 0; background: currentColor; vertical-align: 4px; }
+.chg.na { color: var(--faint); }
+.chg.na::before { display: none; }
+
+/* IQR range bar */
+.rangebar { position: relative; height: 26px; }
+.rangebar .track { position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: var(--line); border-radius: 2px; }
+.rangebar .iqr { position: absolute; top: 8px; height: 10px; background: color-mix(in srgb, var(--brand) 22%, white); border-radius: 3px; }
+.rangebar .med { position: absolute; top: 4px; width: 2px; height: 18px; background: var(--brand); border-radius: 2px; transform: translateX(-1px); }
+.range-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.range-legend span:nth-child(2) { color: var(--ink); }
+
+/* Sections */
+.section { padding: clamp(56px, 8vw, 96px) 0 0; }
+.section-head {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px;
+  align-items: end; margin-bottom: 28px;
+}
+.section-head h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -0.02em;
+}
+.section-head .num { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--brand); letter-spacing: 0; margin-bottom: 10px; }
+.section-head p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+
+/* Ledger */
+.ledger { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); }
+.ledger th {
+  text-align: left; font-weight: 500; font-size: 12px; color: var(--muted);
+  padding: 12px 12px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+}
+.ledger td { padding: 20px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.ledger th:first-child, .ledger td:first-child { padding-left: 0; }
+.ledger th:last-child, .ledger td:last-child { padding-right: 0; text-align: right; }
+.ledger tbody tr { transition: background-color 0.25s var(--ease); }
+.ledger tbody tr:hover { background: color-mix(in srgb, var(--brand) 4%, white); }
+.ledger .unit { font-family: var(--font-display); font-weight: 500; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.ledger .median { font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: -0.02em; white-space: nowrap; }
+.ledger .rangecell { width: 34%; min-width: 220px; }
+.ledger .n { color: var(--muted); font-size: 14px; }
+.col-chg { font-size: 15px; }
+
+/* Charts */
+.chart-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 56px); }
+.chart { grid-column: span 12; min-width: 0; }
+.chart.span-5 { grid-column: span 5; }
+.chart.span-7 { grid-column: span 7; }
+.chart.span-6 { grid-column: span 6; }
+.chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 20px; padding-top: 14px; border-top: 1px solid var(--line-strong); margin-bottom: 14px; }
+.chart-head h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; }
+.chart-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
+.model { margin: 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); }
+.model.off { color: var(--charcoal); }
+
+.chart-frame { position: relative; min-height: 120px; }
+.chart-frame::before {
+  content: ""; position: absolute; inset: 0; border-radius: 10px;
+  background: linear-gradient(100deg, var(--smoke) 30%, #fafafa 50%, var(--smoke) 70%);
+  background-size: 300% 100%; animation: shimmer 1.4s linear infinite;
+  transition: opacity 0.4s var(--ease); pointer-events: none;
+}
+.chart-frame.is-ready::before { opacity: 0; animation: none; }
+.chart-frame.is-error::before { animation: none; background: var(--smoke); }
+.chart-frame .chart-error { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 14px; color: var(--muted); z-index: 1; }
+.chart-frame.is-error .chart-error { display: flex; }
+.chart-frame .plotly-graph-div { opacity: 0; transition: opacity 0.5s var(--ease); }
+.chart-frame.is-ready .plotly-graph-div { opacity: 1; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.segmented { display: inline-flex; padding: 3px; background: var(--smoke); border-radius: 9px; gap: 2px; }
+.segmented button {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  font: 500 13px/1 var(--font-body); color: var(--muted);
+  padding: 8px 14px; border-radius: 7px;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.12s var(--ease);
+}
+.segmented button:hover { color: var(--ink); }
+.segmented button:active { transform: scale(0.97); }
+.segmented button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(26, 27, 31, 0.12), 0 0 0 1px rgba(26, 27, 31, 0.04); }
+
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.key li { display: flex; align-items: center; gap: 7px; }
+.key i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--ink); }
+.key i.dot { border-top-style: dotted; border-top-color: var(--muted); }
+.chart-key { margin: 0 0 18px; }
+.chart-key i { border: 0; }
+.chart-key i.k-line { width: 16px; height: 2px; background: var(--k); border-radius: 1px; }
+.chart-key i.k-dash { width: 16px; height: 0; border-top: 2px dashed var(--k); }
+.chart-key i.k-area { width: 11px; height: 11px; background: var(--k); border-radius: 3px; }
+
+/* Affordability */
+.afford { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.formula {
+  background: var(--smoke); border-radius: 12px; padding: 22px 24px;
+  font-size: 14px; color: var(--charcoal);
+}
+.formula h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 500; font-size: 16px; color: var(--ink); }
+.formula code { display: block; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); line-height: 1.7; margin-top: 10px; }
+.formula p { margin: 0; }
+.ledger.compact td { padding-top: 16px; padding-bottom: 16px; }
+.ledger .big-num { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; }
+.ledger .sub { color: var(--muted); font-size: 14px; }
+
+/* Footer */
+.methods { margin-top: clamp(72px, 10vw, 120px); background: var(--smoke); position: relative; overflow: hidden; }
+.methods::before {
+  /* Brand pattern, faded and kept clear of the heading on the left. */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--pattern); background-size: 300px auto; background-repeat: repeat;
+  opacity: 0.09;
+  -webkit-mask-image: linear-gradient(to right, transparent 15%, #000 70%);
+          mask-image: linear-gradient(to right, transparent 15%, #000 70%);
+}
+.methods .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 48px; padding-top: 56px; padding-bottom: 48px; position: relative; z-index: 1; }
+.methods h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+.methods ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+.methods li { font-size: 14px; color: var(--charcoal); padding-left: 16px; position: relative; }
+.methods li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 2px; background: var(--brand); }
+.colophon { border-top: 1px solid var(--line); }
+.colophon .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 28px; font-size: 13px; color: var(--muted); }
+.colophon .brandline { display: flex; align-items: center; gap: 12px; }
+.colophon img { width: 24px; height: 24px; }
+.colophon nav { display: flex; gap: 20px; }
+.colophon a { color: var(--muted); text-decoration: none; }
+.colophon a:hover { color: var(--brand); }
+
+/* Entry motion */
+.rise { opacity: 0; transform: translateY(14px); animation: rise 0.8s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
+  .chart-frame::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero > .wrap, .section-head, .afford, .methods .wrap { grid-template-columns: minmax(0, 1fr); }
+  .chart.span-5, .chart.span-7, .chart.span-6 { grid-column: span 12; }
+  .methods ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .topbar nav .hide-sm { display: none; }
+  .topbar img { height: 28px; }
+  .ledger.sizes thead { display: none; }
+  .ledger.sizes, .ledger.sizes tbody, .ledger.sizes tr, .ledger.sizes td { display: block; }
+  .ledger.sizes tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .ledger.sizes td { padding: 0; border: 0; }
+  .ledger.sizes td:last-child { text-align: left; }
+  .ledger.sizes .rangecell { grid-column: 1 / -1; width: auto; min-width: 0; }
+  .ledger.sizes .median { text-align: right; }
+  .ledger.sizes .col-chg::before { content: attr(data-label) " "; color: var(--faint); font-size: 12px; }
+  .ledger.sizes .col-chg { font-size: 14px; }
+  .ledger.sizes .n::before { content: "Listings "; color: var(--faint); font-size: 12px; }
+  .changes { gap: 4px 18px; }
+  .ledger.compact th:nth-child(2), .ledger.compact td:nth-child(2) { display: none; }
+  .ledger .big-num { font-size: 19px; }
+  .ledger.compact .sub { font-size: 13px; }
+  .hero > .wrap { padding-bottom: 32px; }
+  .horizon .wrap { justify-content: center; }
+  .skyline { height: auto; width: 100%; margin: 0; }
+}
+@media print {
+  .topbar nav, .segmented, .skip-link { display: none; }
+  .rise { animation: none; opacity: 1; transform: none; }
+  .headline-figure { box-shadow: none; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a href="https://www.inference-economics.com" aria-label="Inference Economics home">
+        <img src="https://raw.githubusercontent.com/Inference-Economics/rental_reports/main/assets/logo-wordmark?raw=1" alt="Inference Economics" width="115" height="34" />
+      </a>
+      <nav aria-label="Report">
+        <span class="issue hide-sm">TOR · 2026-10</span>
+        <a class="hide-sm" href="#methods">Methods</a>
+        <a href="https://www.inference-economics.com/rental-reports">All reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="report-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow rise" style="--i:0">Toronto rental market</p>
+          <h1 id="report-title" class="rise" style="--i:1">October<span>2026</span></h1>
+          <p class="lede rise" style="--i:2">The median asking rent across 4,020 active Toronto listings was <strong>$2,400</strong> in October 2026, 4.0% lower than September and 7.7% below October 2025.</p>
+        </div>
+        <aside class="headline-figure rise" style="--i:3" aria-label="Headline figure">
+          <p class="label">Median asking rent, all units</p>
+          <p class="big">$2,400<small>/mo</small></p>
+          <dl class="changes">
+            <dt>vs September</dt><dt>vs a year ago</dt><dt>vs 3 months</dt>
+            <dd><span class="chg down">−4.0%</span></dd><dd><span class="chg down">−7.7%</span></dd><dd><span class="chg down">−4.0%</span></dd>
+          </dl>
+          <div class="range">
+            <p class="label" style="margin-bottom:8px">Middle 50% of listings</p>
+            <div class="rangebar" role="img" aria-label="Middle 50% from $1,995 to $2,950, median $2,400"><span class="track"></span><span class="iqr" style="left:20.59%;width:58.82%"></span><span class="med" style="left:45.53%"></span></div>
+            <div class="range-legend"><span>$1,995</span><span>median $2,400</span><span>$2,950</span></div>
+          </div>
+        </aside>
+      </div>
+      <div class="horizon"><div class="wrap"><img class="skyline" src="https://raw.githubusercontent.com/Inference-Economics/rental_reports/main/assets/toronto-skyline-strip.png" alt="" aria-hidden="true" style="--sky-h:190px" /></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="s1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="s1"><span class="num">01</span>By number of bedrooms</h2>
+          <p>Median asking rent by number of bedrooms. The bar shows where the middle half of listings sit, with the median marked, on a scale shared across rows.</p>
+        </div>
+        <table class="ledger sizes">
+          <thead>
+            <tr><th scope="col">Bedrooms</th><th scope="col">Median</th><th scope="col">Middle 50% of listings</th><th scope="col">1 mo</th><th scope="col">12 mo</th><th scope="col">3 mo</th><th scope="col">Listings</th></tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#0066cc"></i>1-bed</span></td>
+          <td class="median">$1,950</td>
+          <td class="rangecell"><div class="rangebar" role="img" aria-label="Middle 50% from $1,690 to $2,250, median $1,950"><span class="track"></span><span class="iqr" style="left:6.90%;width:20.03%"></span><span class="med" style="left:16.20%"></span></div><div class="range-legend"><span>$1,690</span><span>$2,250</span></div></td>
+          <td class="col-chg" data-label="1 mo"><span class="chg down">−1.3%</span></td>
+          <td class="col-chg" data-label="12 mo"><span class="chg down">−2.5%</span></td>
+          <td class="col-chg" data-label="3 mo"><span class="chg up">+2.6%</span></td>
+          <td class="n">1,719</td>
+        </tr>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#660099"></i>2-bed</span></td>
+          <td class="median">$2,650</td>
+          <td class="rangecell"><div class="rangebar" role="img" aria-label="Middle 50% from $2,350 to $3,000, median $2,650"><span class="track"></span><span class="iqr" style="left:30.51%;width:23.25%"></span><span class="med" style="left:41.24%"></span></div><div class="range-legend"><span>$2,350</span><span>$3,000</span></div></td>
+          <td class="col-chg" data-label="1 mo"><span class="chg up">+1.9%</span></td>
+          <td class="col-chg" data-label="12 mo"><span class="chg down">−0.9%</span></td>
+          <td class="col-chg" data-label="3 mo"><span class="chg up">+1.9%</span></td>
+          <td class="n">1,670</td>
+        </tr>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#414042"></i>3+ bed</span></td>
+          <td class="median">$3,495</td>
+          <td class="rangecell"><div class="rangebar" role="img" aria-label="Middle 50% from $2,950 to $4,100, median $3,495"><span class="track"></span><span class="iqr" style="left:51.97%;width:41.14%"></span><span class="med" style="left:71.46%"></span></div><div class="range-legend"><span>$2,950</span><span>$4,100</span></div></td>
+          <td class="col-chg" data-label="1 mo"><span class="chg down">−2.9%</span></td>
+          <td class="col-chg" data-label="12 mo"><span class="chg down">−4.2%</span></td>
+          <td class="col-chg" data-label="3 mo"><span class="chg down">−2.9%</span></td>
+          <td class="n">631</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s2">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="s2"><span class="num">02</span>Rents over time</h2>
+          <p>Monthly median asking rent, with the middle 50% of listings shaded. Use the toggle to filter by number of bedrooms.</p>
+        </div>
+        <div class="chart-grid">
+          <figure class="chart" style="margin:0">
+            <div class="chart-head">
+              <div><h3>Median asking rent</h3></div>
+              <div class="segmented" role="group" aria-label="Number of bedrooms" data-toggle-for="0b1eb83c-37f2-479c-aeea-4529a585ee46" hidden></div>
+            </div>
+            <div class="chart-frame" data-chart="trend" data-mode="model"><div id="0b1eb83c-37f2-479c-aeea-4529a585ee46" class="plotly-graph-div" style="height:100%; width:100%;"></div><script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0b1eb83c-37f2-479c-aeea-4529a585ee46")) {                    Plotly.newPlot(                        "0b1eb83c-37f2-479c-aeea-4529a585ee46",                        [{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"overall median","visible":true,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAACIo0AAAAAAANekQAAAAAAAUKRAAAAAAABQpEAAAAAAAIijQAAAAAAAiKNAAAAAAAAYpUAAAAAAAOClQAAAAAAARKZAAAAAAAB8pUAAAAAAABalQAAAAAAAUKRAAAAAAABQpEAAAAAAAFCkQAAAAAAA7KNAAAAAAABGpEAAAAAAAFCkQAAAAAAAUKRAAAAAAAAepEAAAAAAALKkQAAAAAAAqqRAAAAAAABQpEAAAAAAAFCkQAAAAAAATqRAAAAAAACIo0AAAAAAAOyjQAAAAAAAiKNAAAAAAADso0AAAAAAAHSjQAAAAAAAiKNAAAAAAADqo0AAAAAAAIijQAAAAAAAiKNAAAAAAACIo0AAAAAAAMCiQA=="},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"overall IQR","opacity":0.2,"visible":true,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-10-01T00:00:00","2026-09-01T00:00:00","2026-08-01T00:00:00","2026-07-01T00:00:00","2026-06-01T00:00:00","2026-05-01T00:00:00","2026-04-01T00:00:00","2026-03-01T00:00:00","2026-02-01T00:00:00","2026-01-01T00:00:00","2025-12-01T00:00:00","2025-11-01T00:00:00","2025-10-01T00:00:00","2025-09-01T00:00:00","2025-08-01T00:00:00","2025-07-01T00:00:00","2025-06-01T00:00:00","2025-05-01T00:00:00","2025-04-01T00:00:00","2025-03-01T00:00:00","2025-02-01T00:00:00","2025-01-01T00:00:00","2024-12-01T00:00:00","2024-11-01T00:00:00","2024-10-01T00:00:00","2024-09-01T00:00:00","2024-08-01T00:00:00","2024-07-01T00:00:00","2024-06-01T00:00:00","2024-05-01T00:00:00","2024-04-01T00:00:00","2024-03-01T00:00:00","2024-02-01T00:00:00","2024-01-01T00:00:00","2023-12-01T00:00:00"],"y":[2825.0,3150.0,3100.0,3000.0,3000.0,2995.0,3375.0,3500.0,3500.0,3470.0,3200.0,3200.0,3192.5,3200.0,3000.0,3172.5,3300.0,3250.0,3200.0,3300.0,3300.0,3400.0,3300.0,3300.0,3200.0,3200.0,3200.0,3200.0,3100.0,3200.0,3280.0,3250.0,3300.0,3200.0,2950.0,1995.0,2100.0,2150.0,2095.0,2100.0,2100.0,2080.0,2150.0,2100.0,2100.0,2100.0,2150.0,2150.0,2199.0,2200.0,2200.0,2150.0,2195.0,2199.0,2200.0,2150.0,2250.0,2200.0,2200.0,2250.0,2400.0,2450.0,2400.0,2275.0,2177.5,2200.0,2250.0,2254.75,2286.75,2200.0],"type":"scatter"},{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"1-bed median","visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAD2oUAAAAAAAO6hQAAAAAAA9qFAAAAAAADloUAAAAAAADChQAAAAAAAMKFAAAAAAAAwoUAAAAAAAPihQAAAAAAA+KFAAAAAAAD2oUAAAAAAACahQAAAAAAAzKBAAAAAAADMoEAAAAAAACahQAAAAAAAaKBAAAAAAADMoEAAAAAAAAKgQAAAAAAAAqBAAAAAAABAn0AAAAAAAASgQAAAAAAABKBAAAAAAABAn0AAAAAAAECfQAAAAAAAQJ9AAAAAAAB4nkAAAAAAAHieQAAAAAAALJ9AAAAAAAA8n0AAAAAAAHieQAAAAAAA3J5AAAAAAAB4nkAAAAAAALCdQAAAAAAAeJ5AAAAAAADcnkAAAAAAAHieQA=="},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"1-bed IQR","opacity":0.2,"visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-10-01T00:00:00","2026-09-01T00:00:00","2026-08-01T00:00:00","2026-07-01T00:00:00","2026-06-01T00:00:00","2026-05-01T00:00:00","2026-04-01T00:00:00","2026-03-01T00:00:00","2026-02-01T00:00:00","2026-01-01T00:00:00","2025-12-01T00:00:00","2025-11-01T00:00:00","2025-10-01T00:00:00","2025-09-01T00:00:00","2025-08-01T00:00:00","2025-07-01T00:00:00","2025-06-01T00:00:00","2025-05-01T00:00:00","2025-04-01T00:00:00","2025-03-01T00:00:00","2025-02-01T00:00:00","2025-01-01T00:00:00","2024-12-01T00:00:00","2024-11-01T00:00:00","2024-10-01T00:00:00","2024-09-01T00:00:00","2024-08-01T00:00:00","2024-07-01T00:00:00","2024-06-01T00:00:00","2024-05-01T00:00:00","2024-04-01T00:00:00","2024-03-01T00:00:00","2024-02-01T00:00:00","2024-01-01T00:00:00","2023-12-01T00:00:00"],"y":[2500.0,2495.0,2500.0,2500.0,2400.0,2400.0,2400.0,2490.0,2500.0,2500.0,2425.0,2400.0,2390.0,2350.0,2350.0,2350.0,2245.0,2250.0,2250.0,2275.0,2300.0,2300.0,2295.0,2279.25,2200.0,2200.0,2200.0,2225.0,2200.0,2200.0,2200.0,2199.0,2250.0,2300.0,2250.0,1690.5,1700.0,1700.0,1700.0,1700.0,1750.0,1700.0,1750.0,1750.0,1770.0,1750.0,1790.0,1799.0,1799.0,1849.0,1850.0,1825.0,1850.0,1800.0,1925.0,1850.0,1950.0,1882.25,1899.25,1900.0,2050.0,2048.5,2095.0,1950.0,1950.0,1995.0,1995.5,2000.0,2000.0,2050.0],"type":"scatter"},{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"2-bed median","visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAABUpkAAAAAAAKimQAAAAAAA4KVAAAAAAADgpUAAAAAAABilQAAAAAAAeqVAAAAAAACopkAAAAAAAB6nQAAAAAAAqKZAAAAAAACopkAAAAAAAOClQAAAAAAA4KVAAAAAAADgpUAAAAAAAOClQAAAAAAA3qVAAAAAAAAYpUAAAAAAABilQAAAAAAAGKVAAAAAAAAYpUAAAAAAABilQAAAAAAAGKVAAAAAAAC0pEAAAAAAAOakQAAAAAAAtKRAAAAAAABQpEAAAAAAAKmkQAAAAAAAUKRAAAAAAABQpEAAAAAAAIijQAAAAAAAUKRAAAAAAABQpEAAAAAAAFCkQAAAAAAAUKRAAAAAAABQpEAAAAAAALSkQA=="},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"2-bed IQR","opacity":0.2,"visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-10-01T00:00:00","2026-09-01T00:00:00","2026-08-01T00:00:00","2026-07-01T00:00:00","2026-06-01T00:00:00","2026-05-01T00:00:00","2026-04-01T00:00:00","2026-03-01T00:00:00","2026-02-01T00:00:00","2026-01-01T00:00:00","2025-12-01T00:00:00","2025-11-01T00:00:00","2025-10-01T00:00:00","2025-09-01T00:00:00","2025-08-01T00:00:00","2025-07-01T00:00:00","2025-06-01T00:00:00","2025-05-01T00:00:00","2025-04-01T00:00:00","2025-03-01T00:00:00","2025-02-01T00:00:00","2025-01-01T00:00:00","2024-12-01T00:00:00","2024-11-01T00:00:00","2024-10-01T00:00:00","2024-09-01T00:00:00","2024-08-01T00:00:00","2024-07-01T00:00:00","2024-06-01T00:00:00","2024-05-01T00:00:00","2024-04-01T00:00:00","2024-03-01T00:00:00","2024-02-01T00:00:00","2024-01-01T00:00:00","2023-12-01T00:00:00"],"y":[3292.0,3199.5,3100.0,3000.0,3000.0,3000.0,3275.0,3380.0,3300.0,3300.0,3198.25,3200.0,3100.0,3092.75,3000.0,3100.0,3000.0,3000.0,3000.0,3000.0,3043.75,3000.0,3000.0,3000.0,2995.0,3000.0,2975.0,2900.0,2850.0,2900.0,2995.0,3000.0,3050.0,3000.0,3000.0,2350.0,2350.0,2315.0,2350.0,2349.0,2349.0,2299.0,2300.0,2390.0,2400.0,2350.0,2400.0,2400.0,2400.0,2459.0,2495.0,2499.0,2495.0,2490.0,2490.0,2450.0,2500.0,2500.0,2500.0,2550.0,2600.0,2600.0,2650.0,2550.0,2495.0,2400.0,2600.0,2600.0,2699.0,2680.0],"type":"scatter"},{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"3+ median","visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAAgrEAAAAAAAIaqQAAAAAAAWKtAAAAAAABeqkAAAAAAAMipQAAAAAAATqtAAAAAAAAarUAAAAAAAHiuQAAAAAAAsK1AAAAAAADorEAAAAAAALyrQAAAAAAAIatAAAAAAAB6rEAAAAAAACCsQAAAAAAA3qxAAAAAAACErEAAAAAAACCsQAAAAAAAWKtAAAAAAABYq0AAAAAAACCsQAAAAAAA6KxAAAAAAABMrUAAAAAAAISsQAAAAAAA6KxAAAAAAABYq0AAAAAAAHirQAAAAAAAWKtAAAAAAAAIq0AAAAAAAFirQAAAAAAAvKtAAAAAAAAerEAAAAAAACCsQAAAAAAA46xAAAAAAAAgrEAAAAAAAE6rQA=="},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"3+ IQR","opacity":0.2,"visible":false,"x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00","2026-10-01T00:00:00","2026-09-01T00:00:00","2026-08-01T00:00:00","2026-07-01T00:00:00","2026-06-01T00:00:00","2026-05-01T00:00:00","2026-04-01T00:00:00","2026-03-01T00:00:00","2026-02-01T00:00:00","2026-01-01T00:00:00","2025-12-01T00:00:00","2025-11-01T00:00:00","2025-10-01T00:00:00","2025-09-01T00:00:00","2025-08-01T00:00:00","2025-07-01T00:00:00","2025-06-01T00:00:00","2025-05-01T00:00:00","2025-04-01T00:00:00","2025-03-01T00:00:00","2025-02-01T00:00:00","2025-01-01T00:00:00","2024-12-01T00:00:00","2024-11-01T00:00:00","2024-10-01T00:00:00","2024-09-01T00:00:00","2024-08-01T00:00:00","2024-07-01T00:00:00","2024-06-01T00:00:00","2024-05-01T00:00:00","2024-04-01T00:00:00","2024-03-01T00:00:00","2024-02-01T00:00:00","2024-01-01T00:00:00","2023-12-01T00:00:00"],"y":[4100.0,3965.25,3825.0,4000.0,3897.0,4000.0,4300.0,4500.0,4310.75,4457.5,4063.0,3999.25,4150.0,4025.0,4150.0,4000.0,4176.25,4100.0,4084.0,4200.0,4400.0,4500.0,4300.0,4400.0,4000.0,4000.0,4000.0,4000.0,4200.0,4000.0,4050.0,4200.0,4255.75,4295.0,4100.0,2950.0,3150.0,3200.0,3010.75,3100.0,2995.0,2995.0,3000.0,3000.0,3100.0,3000.0,3199.0,3100.0,3300.0,3200.0,3100.0,3000.0,3100.0,3150.0,3000.0,3000.0,3150.0,3100.0,3000.0,3000.0,3300.0,3300.0,3400.0,3300.0,3000.0,3070.0,3200.0,3200.0,3000.0,3000.0],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"l":0,"r":0,"t":40,"b":0},"legend":{"orientation":"h"},"updatemenus":[{"buttons":[{"args":[{"visible":[true,true,false,false,false,false,false,false]}],"label":"overall","method":"update"},{"args":[{"visible":[false,false,true,true,false,false,false,false]}],"label":"1-bed","method":"update"},{"args":[{"visible":[false,false,false,false,true,true,false,false]}],"label":"2-bed","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,true,true]}],"label":"3+","method":"update"}],"type":"dropdown","x":0.01,"xanchor":"left","y":1.2}],"height":360,"yaxis":{"tickformat":"$,.0f","separatethousands":true}},                        {"responsive": true}                    )                };            </script><p class="chart-error">This chart could not load. Check your connection and reload the page.</p></div>
+          </figure>
+          <figure class="chart span-5" style="margin:0">
+            <div class="chart-head"><div><h3>Listing mix</h3><p>Share of active listings by number of bedrooms.</p></div></div>
+            <div class="chart-frame" data-chart="mix" data-mode="model"><div id="4e533f41-94c6-4f00-bb9d-a5a71424f6fa" class="plotly-graph-div" style="height:100%; width:100%;"></div><script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("4e533f41-94c6-4f00-bb9d-a5a71424f6fa")) {                    Plotly.newPlot(                        "4e533f41-94c6-4f00-bb9d-a5a71424f6fa",                        [{"fillpattern":{"shape":""},"groupnorm":"fraction","hovertemplate":"bucket=1-bed\u003cbr\u003emonth=%{x}\u003cbr\u003eshare=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"1-bed","line":{"color":"#636efa"},"marker":{"symbol":"circle"},"mode":"lines","name":"1-bed","orientation":"v","showlegend":true,"stackgroup":"1","x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"xaxis":"x","y":{"dtype":"f8","bdata":"pMukcbXQ4z8UOIETOIHbP7B2sly2Ndw\u002fk677mPhz3D\u002fMf5cnArDZPy87+czhuds\u002f3TdZShMQ2D8qCWUGgv7WP3HXAqvWX9M\u002f7ViBMNKO1T91Xx5bETTWP5N+oqMhBdc\u002fnyWA1EtS2D8jiwHxIzXXP2V1ldVVVtc\u002f6fnaRxuw1z84S3XCiOzVP\u002fdam7qt2tY\u002fEjD6xmiH1j8ffg8ucQjWP\u002f80ONuq\u002fNU\u002fMtXSXrh+1j9xYoj5uGDWPyIsEp7If9Y\u002frgQGmuq\u002f1j+gGWlRgsLWP5k9uc1OltY\u002fJFC01eA51j\u002fUb1G\u002fRf3WP1MOy85ccdY\u002fPyHOyk+I1j8uS++R37HWP8QA9fK63dU\u002fvGcKC9M52D80hL14\u002fl3bPw=="},"yaxis":"y","type":"scatter"},{"fillpattern":{"shape":""},"groupnorm":"fraction","hovertemplate":"bucket=2-bed\u003cbr\u003emonth=%{x}\u003cbr\u003eshare=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"2-bed","line":{"color":"#EF553B"},"marker":{"symbol":"circle"},"mode":"lines","name":"2-bed","orientation":"v","showlegend":true,"stackgroup":"1","x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"xaxis":"x","y":{"dtype":"f8","bdata":"THRGrH430j9\u002f7Md+7MfWP8jdAKJWSNc\u002f\u002fDke0TPU2D9fQGq3ppLbPwrskH9Lr9o\u002fU8V55enC1z\u002fUfr23QvfYP7CJdeeAk9s\u002fN5HdRHYT2T9+eWxF0HDaPyY+U+7eudo\u002fgCu0rScf2j\u002fX24Pa2QTaP4vBLQa3GNw\u002fQI6opNQ12T8B\u002fucY5QLWP\u002f1JmlcUiNU\u002fEhHK9Tqq1T8lsRslIIXWP8Wd4ihWqNY\u002fbSQnxngh1j+kBuwEegzWPzWnEmwYFNY\u002fCQw01X\u002ft1T9cG4ckU6DVP7n1cV68O9Y\u002f3K9LKh\u002fG1T9wXY1CAtfVP4oZdQyERNY\u002fZGpg75ga1j8NNoL\u002fOCzWP3or5hy3FNc\u002f6Iy+h6WE1j\u002fbtOLeSZbaPw=="},"yaxis":"y","type":"scatter"},{"fillpattern":{"shape":""},"groupnorm":"fraction","hovertemplate":"bucket=3+\u003cbr\u003emonth=%{x}\u003cbr\u003eshare=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"3+","line":{"color":"#00cc96"},"marker":{"symbol":"circle"},"mode":"lines","name":"3+","orientation":"v","showlegend":true,"stackgroup":"1","x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"xaxis":"x","y":{"dtype":"f8","bdata":"rdG\u002fwVmcuD\u002fbtm3btm3LPxFXmQLmA8k\u002f4i7MK6dvxT+qf\u002fxBrnrFP42x62alLcM\u002f0AIt0AIt0D8CeN1BOwrQP9+eh22oDNE\u002f2xWhirdd0T8aTuq+PLbOP4+GFNz+gcw\u002fwl2X+xgdyz8OMvVoBIzNPx6SeUjmIck\u002fru\u002f4JiA0zj\u002fHtqIkkhDUPwxbyu09ndM\u002f3L47Q1zO0z+80NSsbnLTPzwt5fv+WtM\u002fYQYG285f0z\u002fslosBzZLTP6ks2\u002fUebNM\u002fSO\u002fFkJVS0z8Eyw+KKp3TP67M1NP0LdM\u002fAAAAAAAA1D+7MiH+tyvTPyPYvyQfStM\u002fXXTRRRdd0z\u002fGfo5u5yHTP8LTJPCNDdM\u002fXAs3bYdB0T\u002fijb9QbxfEPw=="},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"month"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"share"}},"legend":{"title":{"text":"bucket"},"tracegroupgap":0,"orientation":"h"},"margin":{"t":10,"l":0,"r":0,"b":0},"height":320},                        {"responsive": true}                    )                };            </script><p class="chart-error">This chart could not load. Check your connection and reload the page.</p></div>
+          </figure>
+          <figure class="chart span-7" style="margin:0">
+            <div class="chart-head"><div><h3>Where October listings are priced</h3><p>Count of 1- and 2-bed listings by asking rent.</p></div></div>
+            <div class="chart-frame" data-chart="dist" data-mode="model"><div id="addd5258-2025-4be5-a656-d8a4b86f3a14" class="plotly-graph-div" style="height:100%; width:100%;"></div><script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("addd5258-2025-4be5-a656-d8a4b86f3a14")) {                    Plotly.newPlot(                        "addd5258-2025-4be5-a656-d8a4b86f3a14",                        [{"hovertemplate":"$%{x:,.0f}\u003cbr\u003eCount: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","nbinsx":30,"showlegend":false,"x":{"dtype":"f8","bdata":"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\u002fJhAAAAAAADElEAAAAAAAOScQAAAAAAA\u002fJhAAAAAAAAcnEAAAAAAAJShQAAAAAAAVJtAAAAAAAA0mEAAAAAAAHCXQAAAAAAAqJZAAAAAAAC8m0AAAAAAAOicQAAAAAAAsJ1AAAAAAABQlEAAAAAAAHyaQAAAAAAAyJlAAAAAAACkn0AAAAAAACyfQAAAAAAAaKBAAAAAAACQmkAAAAAAAECgQAAAAAAAeJ5AAAAAAAAknkAAAAAAAOScQAAAAAAA6JxAAAAAAAA4mEAAAAAAAHSeQAAAAAAAMKFAAAAAAAAuoUAAAAAAAMyVQAAAAAAA7qFAAAAAAADglUAAAAAAAHCXQAAAAAAAaJpAAAAAAAA4mEAAAAAAAKydQAAAAAAA6JxAAAAAAAAwoUAAAAAAAMCiQAAAAAAAWJtAAAAAAABooEAAAAAAAMiZQAAAAAAAGJVAAAAAAADonEAAAAAAAJShQAAAAAAADJxAAAAAAACQmkAAAAAAACCcQAAAAAAAOJhAAAAAAAAko0AAAAAAAJCaQAAAAAAAdJ5AAAAAAABwl0AAAAAAAJydQAAAAAAAMKFAAAAAAADonEAAAAAAAPCeQAAAAAAAjJpAAAAAAACUoUAAAAAAAHCXQAAAAAAAGJVAAAAAAAAAmUAAAAAAAECfQAAAAAAA+KFAAAAAAACYmUAAAAAAADyeQAAAAAAAGJ9AAAAAAAB4nkAAAAAAAMygQAAAAAAAIJxAAAAAAAC8oUAAAAAAAMiZQAAAAAAAHJxAAAAAAADImUAAAAAAACCcQAAAAAAAzKBAAAAAAAC0nEAAAAAAAJCaQAAAAAAAjJpAAAAAAACIo0A="},"type":"histogram","xaxis":"x","yaxis":"y"},{"hovertemplate":"$%{x:,.0f}\u003cbr\u003eCount: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","nbinsx":30,"showlegend":false,"x":{"dtype":"f8","bdata":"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"},"type":"histogram","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,0.45],"title":{"text":"Price ($)"},"tickformat":"$,.0f","separatethousands":true},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Count"}},"xaxis2":{"anchor":"y2","domain":[0.55,1.0],"title":{"text":"Price ($)"},"tickformat":"$,.0f","separatethousands":true},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"matches":"y","showticklabels":false},"annotations":[{"font":{"size":16},"showarrow":false,"text":"1-bed","x":0.225,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"2-bed","x":0.775,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"line":{"dash":"solid","width":2},"type":"line","x0":1950.0,"x1":1950.0,"xref":"x","y0":0,"y1":1,"yref":"paper"},{"line":{"dash":"dot","width":1},"type":"line","x0":1695.0,"x1":1695.0,"xref":"x","y0":0,"y1":1,"yref":"paper"},{"line":{"dash":"dot","width":1},"type":"line","x0":2250.0,"x1":2250.0,"xref":"x","y0":0,"y1":1,"yref":"paper"},{"line":{"dash":"solid","width":2},"type":"line","x0":2650.0,"x1":2650.0,"xref":"x2","y0":0,"y1":1,"yref":"paper"},{"line":{"dash":"dot","width":1},"type":"line","x0":2350.0,"x1":2350.0,"xref":"x2","y0":0,"y1":1,"yref":"paper"},{"line":{"dash":"dot","width":1},"type":"line","x0":3000.0,"x1":3000.0,"xref":"x2","y0":0,"y1":1,"yref":"paper"}],"margin":{"l":0,"r":0,"t":40,"b":0},"height":320,"bargap":0.05},                        {"responsive": true}                    )                };            </script><p class="chart-error">This chart could not load. Check your connection and reload the page.</p></div>
+            <ul class="key"><li><i></i>Median</li><li><i class="dot"></i>25th and 75th percentile</li></ul>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s3">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="s3"><span class="num">03</span>Three-month outlook</h2>
+          <p>Seasonal ARIMA projection of the median asking rent. Shaded bands show the 80% and 95% ranges.</p>
+        </div>
+        <div class="chart-grid">
+          <figure class="chart span-6" style="margin:0">
+            <div class="chart-head"><div><h3>1-bed</h3></div><p class="model">SARIMA(1,1,0)×(1,0,1,12) · AIC −99.4</p></div>
+            <div class="chart-frame" data-chart="forecast" data-mode="model"><div id="1acaa2be-04fb-4cb4-8de2-d8b3a77da248" class="plotly-graph-div" style="height:100%; width:100%;"></div><script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1acaa2be-04fb-4cb4-8de2-d8b3a77da248")) {                    Plotly.newPlot(                        "1acaa2be-04fb-4cb4-8de2-d8b3a77da248",                        [{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines","name":"History","x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAAD2oUAAAAAAAO6hQAAAAAAA9qFAAAAAAADloUAAAAAAADChQAAAAAAAMKFAAAAAAAAwoUAAAAAAAPihQAAAAAAA+KFAAAAAAAD2oUAAAAAAACahQAAAAAAAzKBAAAAAAADMoEAAAAAAACahQAAAAAAAaKBAAAAAAADMoEAAAAAAAAKgQAAAAAAAAqBAAAAAAABAn0AAAAAAAASgQAAAAAAABKBAAAAAAABAn0AAAAAAAECfQAAAAAAAQJ9AAAAAAAB4nkAAAAAAAHieQAAAAAAALJ9AAAAAAAA8n0AAAAAAAHieQAAAAAAA3J5AAAAAAAB4nkAAAAAAALCdQAAAAAAAeJ5AAAAAAADcnkAAAAAAAHieQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"Forecast","x":["2026-11-01T00:00:00.000000","2026-12-01T00:00:00.000000","2027-01-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"wZ3E2PZynkCEZRYIjImeQDO4E5XZpJ5A"},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"95% band","opacity":0.15,"x":["2026-11-01T00:00:00","2026-12-01T00:00:00","2027-01-01T00:00:00","2027-01-01T00:00:00","2026-12-01T00:00:00","2026-11-01T00:00:00"],"y":[2016.615754731619,2033.531374841081,2056.451613890259,1870.384100700224,1878.3224169903376,1883.1508754238807],"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"80% band","opacity":0.25,"x":["2026-11-01T00:00:00","2026-12-01T00:00:00","2027-01-01T00:00:00","2027-01-01T00:00:00","2026-12-01T00:00:00","2026-11-01T00:00:00"],"y":[1992.8585098389356,2005.7803861059824,2022.9737217367592,1901.336809841253,1904.3099600911944,1905.6002747647963],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"l":0,"r":0,"t":10,"b":0},"legend":{"orientation":"h"},"height":320,"yaxis":{"tickformat":"$,.0f","separatethousands":true}},                        {"responsive": true}                    )                };            </script><p class="chart-error">This chart could not load. Check your connection and reload the page.</p></div>
+          </figure>
+          <figure class="chart span-6" style="margin:0">
+            <div class="chart-head"><div><h3>2-bed</h3></div><p class="model">SARIMA(1,1,0)×(1,0,1,12) · AIC −108.2</p></div>
+            <div class="chart-frame" data-chart="forecast" data-mode="model"><div id="84dddb2a-ef00-4553-8131-6a0c6ac85cda" class="plotly-graph-div" style="height:100%; width:100%;"></div><script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("84dddb2a-ef00-4553-8131-6a0c6ac85cda")) {                    Plotly.newPlot(                        "84dddb2a-ef00-4553-8131-6a0c6ac85cda",                        [{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines","name":"History","x":["2023-12-01T00:00:00","2024-01-01T00:00:00","2024-02-01T00:00:00","2024-03-01T00:00:00","2024-04-01T00:00:00","2024-05-01T00:00:00","2024-06-01T00:00:00","2024-07-01T00:00:00","2024-08-01T00:00:00","2024-09-01T00:00:00","2024-10-01T00:00:00","2024-11-01T00:00:00","2024-12-01T00:00:00","2025-01-01T00:00:00","2025-02-01T00:00:00","2025-03-01T00:00:00","2025-04-01T00:00:00","2025-05-01T00:00:00","2025-06-01T00:00:00","2025-07-01T00:00:00","2025-08-01T00:00:00","2025-09-01T00:00:00","2025-10-01T00:00:00","2025-11-01T00:00:00","2025-12-01T00:00:00","2026-01-01T00:00:00","2026-02-01T00:00:00","2026-03-01T00:00:00","2026-04-01T00:00:00","2026-05-01T00:00:00","2026-06-01T00:00:00","2026-07-01T00:00:00","2026-08-01T00:00:00","2026-09-01T00:00:00","2026-10-01T00:00:00"],"y":{"dtype":"f8","bdata":"AAAAAABUpkAAAAAAAKimQAAAAAAA4KVAAAAAAADgpUAAAAAAABilQAAAAAAAeqVAAAAAAACopkAAAAAAAB6nQAAAAAAAqKZAAAAAAACopkAAAAAAAOClQAAAAAAA4KVAAAAAAADgpUAAAAAAAOClQAAAAAAA3qVAAAAAAAAYpUAAAAAAABilQAAAAAAAGKVAAAAAAAAYpUAAAAAAABilQAAAAAAAGKVAAAAAAAC0pEAAAAAAAOakQAAAAAAAtKRAAAAAAABQpEAAAAAAAKmkQAAAAAAAUKRAAAAAAABQpEAAAAAAAIijQAAAAAAAUKRAAAAAAABQpEAAAAAAAFCkQAAAAAAAUKRAAAAAAABQpEAAAAAAALSkQA=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003e%{x|%b %Y}\u003c\u002fb\u003e\u003cbr\u003e$%{y:,.0f}\u003cextra\u003e\u003c\u002fextra\u003e","mode":"lines+markers","name":"Forecast","x":["2026-11-01T00:00:00.000000","2026-12-01T00:00:00.000000","2027-01-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"eokGNzJ5pEBuMZ3B8XGkQBx\u002fI1ulgKRA"},"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"95% band","opacity":0.15,"x":["2026-11-01T00:00:00","2026-12-01T00:00:00","2027-01-01T00:00:00","2027-01-01T00:00:00","2026-12-01T00:00:00","2026-11-01T00:00:00"],"y":[2699.5247712436494,2703.9174182713405,2730.2372801172637,2522.5173846847542,2532.8226912909313,2543.978980823913],"type":"scatter"},{"fill":"toself","hoverinfo":"skip","line":{"width":0},"name":"80% band","opacity":0.25,"x":["2026-11-01T00:00:00","2026-12-01T00:00:00","2027-01-01T00:00:00","2027-01-01T00:00:00","2026-12-01T00:00:00","2026-11-01T00:00:00"],"y":[2671.94004120577,2673.500510020412,2693.1014479231653,2557.3009916582637,2561.639082059556,2570.24265902247],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"l":0,"r":0,"t":10,"b":0},"legend":{"orientation":"h"},"height":320,"yaxis":{"tickformat":"$,.0f","separatethousands":true}},                        {"responsive": true}                    )                };            </script><p class="chart-error">This chart could not load. Check your connection and reload the page.</p></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s4">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="s4"><span class="num">04</span>Income needed</h2>
+          <p>Pre-tax income needed to rent at the median, using the common rule of keeping rent at no more than a third of gross income.</p>
+        </div>
+        <div class="afford">
+          <div class="formula">
+            <h3>How it is calculated</h3>
+            <p>A full-time year is 40 hours a week for 52 weeks.</p>
+            <code>hourly = median rent × 3 ÷ (40 × 52 ÷ 12)<br />annual = hourly × 40 × 52</code>
+          </div>
+          <table class="ledger compact">
+            <thead><tr><th scope="col">Bedrooms</th><th scope="col">Median rent</th><th scope="col">Hourly wage</th><th scope="col">Annual income</th></tr></thead>
+            <tbody>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#0066cc"></i>1-bed</span></td>
+          <td class="sub">$1,950/mo</td>
+          <td><span class="big-num">$33.75</span><span class="sub"> /hr</span></td>
+          <td><span class="big-num">$70,200</span><span class="sub"> /yr</span></td>
+        </tr>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#660099"></i>2-bed</span></td>
+          <td class="sub">$2,650/mo</td>
+          <td><span class="big-num">$45.87</span><span class="sub"> /hr</span></td>
+          <td><span class="big-num">$95,400</span><span class="sub"> /yr</span></td>
+        </tr>
+        <tr>
+          <td><span class="unit"><i class="swatch" style="background:#414042"></i>3+ bed</span></td>
+          <td class="sub">$3,495/mo</td>
+          <td><span class="big-num">$60.49</span><span class="sub"> /hr</span></td>
+          <td><span class="big-num">$125,820</span><span class="sub"> /yr</span></td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <section class="methods" id="methods" aria-labelledby="m-title" style="--pattern:url('https://raw.githubusercontent.com/Inference-Economics/rental_reports/main/assets/ie-pattern.png')">
+      <div class="wrap">
+        <h2 id="m-title">Notes and methods</h2>
+        <ul><li>Asking prices from active listings; not executed rents.</li><li>Segments with thin samples are suppressed (shown as —).</li><li>Distribution trimmed at 5–95th percentile to filter erroneous listings and other outliers.</li><li>1 mo, 12 mo and 3 mo columns are percentage changes in the median against earlier periods.</li></ul>
+      </div>
+    </section>
+    <div class="colophon">
+      <div class="wrap">
+        <div class="brandline">
+          <img src="https://raw.githubusercontent.com/Inference-Economics/rental_reports/main/assets/logo-symbol?raw=1" alt="" />
+          <span>Inference Economics. Toronto rental report, October 2026.</span>
+        </div>
+        <nav aria-label="Footer">
+          <a href="https://www.inference-economics.com/rental-reports">All rental reports</a>
+          <a href="https://www.inference-economics.com">inference-economics.com</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+// Restyles the Plotly figures the generator embeds so they match the
+// Inference Economics brand. Runs after every figure script on the page.
+(function () {
+  var T = {
+    ink: "#1a1b1f", muted: "#64656b", faint: "#8c8d93",
+    grid: "rgba(26,27,31,0.07)", axis: "rgba(26,27,31,0.28)",
+    brand: "#0066cc", indigo: "#660099", charcoal: "#414042",
+    font: '"Avenir LT Std", "Avenir Next", Avenir, Figtree, system-ui, sans-serif'
+  };
+  var SERIES = { overall: T.brand, "1-bed": T.brand, "2-bed": T.indigo, "3+": T.charcoal };
+  var NAMES = { overall: "All units", "1-bed": "1-bed", "2-bed": "2-bed", "3+": "3+ bed" };
+
+  function keyOf(name) {
+    name = (name || "").toLowerCase();
+    var keys = ["1-bed", "2-bed", "3+", "overall"];
+    for (var i = 0; i < keys.length; i++) if (name.indexOf(keys[i]) === 0) return keys[i];
+    return null;
+  }
+  function alpha(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function plain(gd, i, axis) {
+    // Plotly decodes the generator's base64 arrays into fullData; copy them out as plain arrays.
+    var v = gd._fullData && gd._fullData[i] && gd._fullData[i][axis];
+    return v ? Array.prototype.slice.call(v) : [];
+  }
+
+  function baseLayout(l, kind) {
+    delete l.template;
+    l.paper_bgcolor = "rgba(0,0,0,0)";
+    l.plot_bgcolor = "rgba(0,0,0,0)";
+    l.font = { family: T.font, size: 12, color: T.muted };
+    l.margin = { l: 4, r: kind === "mix" ? 46 : 8, t: kind === "dist" ? 30 : 8, b: 4, pad: 4 };
+    l.hoverlabel = { bgcolor: T.ink, bordercolor: T.ink, font: { family: T.font, size: 12, color: "#fff" } };
+    l.legend = { orientation: "h", x: 0, xanchor: "left", y: 1.0, yanchor: "bottom", bgcolor: "rgba(0,0,0,0)", font: { size: 12.5, color: T.ink }, title: { text: "" }, itemclick: false, itemdoubleclick: false };
+    l.hovermode = kind === "dist" ? "closest" : "x unified";
+    l.updatemenus = [];
+    // Legends are drawn in HTML above each chart (see buildKey), so spacing is controllable.
+    l.showlegend = false;
+    if (!l.xaxis) l.xaxis = {};
+    if (!l.yaxis) l.yaxis = {};
+    Object.keys(l).forEach(function (k) {
+      if (!/^[xy]axis\d*$/.test(k)) return;
+      var ax = l[k], isX = k.charAt(0) === "x";
+      ax.title = { text: "" };
+      ax.showgrid = !isX;
+      ax.gridcolor = T.grid;
+      ax.zeroline = false;
+      ax.showline = isX;
+      ax.linecolor = T.axis;
+      ax.ticks = isX ? "outside" : "";
+      ax.ticklen = 4;
+      ax.tickcolor = T.axis;
+      ax.tickfont = { size: 11.5, color: T.muted };
+      ax.automargin = true;
+      delete ax.tickprefix;
+    });
+  }
+
+  function styleTrend(gd, l, d) {
+    l.yaxis.tickformat = "$,.0f";
+    l.xaxis.hoverformat = "%B %Y";
+    d.forEach(function (t) {
+      var c = SERIES[keyOf(t.name)] || T.brand;
+      if (t.fill === "toself") {
+        t.mode = "lines";
+        t.fillcolor = alpha(c, 0.14);
+        t.line = { width: 0 };
+        t.name = "Middle 50% of listings";
+        t.hoverinfo = "skip";
+      } else {
+        t.line = { color: c, width: 2.25, shape: "spline", smoothing: 0.4 };
+        t.marker = { size: 5, color: c, line: { color: "#fff", width: 1.5 } };
+        t.hovertemplate = "%{y:$,.0f}<extra>Median</extra>";
+      }
+    });
+  }
+
+  function styleMix(gd, l, d) {
+    l.yaxis.tickformat = ".0%";
+    l.yaxis.range = [0, 1];
+    l.yaxis.dtick = 0.25;
+    l.xaxis.hoverformat = "%B %Y";
+    var fills = { "1-bed": 0.32, "2-bed": 0.26, "3+": 0.22 };
+    var last = d.map(function (t, i) { var y = plain(gd, i, "y"); return y.length ? y[y.length - 1] : 0; });
+    var total = last.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var base = 0, items = [];
+    l.annotations = [];
+    d.forEach(function (t, i) {
+      var k = keyOf(t.name), c = SERIES[k] || T.brand;
+      // White seams between bands instead of coloured outlines.
+      t.line = { color: "#fff", width: 1.5, shape: "spline", smoothing: 0.4 };
+      t.fillcolor = alpha(c, fills[k] || 0.25);
+      t.name = NAMES[k] || t.name;
+      t.hovertemplate = "%{y:.1%}";
+      // Label the latest share at the right edge, centred in its band.
+      var share = last[i] / total;
+      l.annotations.push({
+        xref: "paper", x: 1, xanchor: "left", xshift: 6, yref: "y", y: base + share / 2,
+        text: Math.round(share * 100) + "%", showarrow: false,
+        font: { family: T.font, size: 12, color: c }
+      });
+      base += share;
+      items.push({ label: t.name, kind: "area", color: alpha(c, (fills[k] || 0.25) + 0.25) });
+    });
+    return items;
+  }
+
+  function styleDist(gd, l, d) {
+    var cols = [SERIES["1-bed"], SERIES["2-bed"]];
+    d.forEach(function (t, i) {
+      t.marker = { color: alpha(cols[i] || T.brand, 0.82), line: { width: 0 } };
+      t.hovertemplate = "%{x}<br><b>%{y}</b> listings<extra></extra>";
+    });
+    l.bargap = 0.08;
+    ["xaxis", "xaxis2"].forEach(function (k) { if (l[k]) l[k].tickformat = "$,.0f"; });
+    (l.shapes || []).forEach(function (s) {
+      var solid = s.line && s.line.dash === "solid";
+      s.line = { color: solid ? T.ink : T.faint, width: solid ? 1.5 : 1, dash: solid ? "solid" : "dot" };
+    });
+    (l.annotations || []).forEach(function (a) {
+      a.font = { family: T.font, size: 13, color: T.ink };
+      a.text = a.text === "1-bed" ? "1-bed" : a.text === "2-bed" ? "2-bed" : a.text;
+    });
+  }
+
+  function styleForecast(gd, l, d, flat) {
+    l.yaxis.tickformat = "$,.0f";
+    l.xaxis.hoverformat = "%B %Y";
+    var hi = -1, fi = -1;
+    d.forEach(function (t, i) {
+      if (t.name === "History") hi = i;
+      if (t.name === "Forecast") fi = i;
+    });
+    d.forEach(function (t, i) {
+      if (i === hi) {
+        t.name = "Observed median";
+        t.line = { color: T.charcoal, width: 2, shape: "spline", smoothing: 0.4 };
+        t.hovertemplate = "%{y:$,.0f}";
+      } else if (i === fi) {
+        t.name = flat ? "Held flat" : "Forecast";
+        t.line = { color: flat ? T.faint : T.brand, width: 2, dash: "dash" };
+        t.marker = { size: 6, color: flat ? T.faint : T.brand, line: { color: "#fff", width: 1.5 } };
+        t.hovertemplate = "%{y:$,.0f}";
+        // Join the forecast to the last observed month so the line reads as one series.
+        if (hi > -1) {
+          var hx = plain(gd, hi, "x"), hy = plain(gd, hi, "y");
+          var fx = plain(gd, fi, "x"), fy = plain(gd, fi, "y");
+          if (hx.length && fx.length) {
+            t.x = [hx[hx.length - 1]].concat(fx);
+            t.y = [hy[hy.length - 1]].concat(fy);
+          }
+        }
+      } else if (t.fill === "toself") {
+        var wide = /95/.test(t.name);
+        t.mode = "lines";
+        t.fillcolor = alpha(T.brand, wide ? 0.08 : 0.16);
+        t.line = { width: 0 };
+        t.name = wide ? "95% range" : "80% range";
+        t.visible = flat ? false : true;
+        t.hoverinfo = "skip";
+      }
+    });
+    var items = [{ label: "Observed median", kind: "line", color: T.charcoal }];
+    items.push({ label: flat ? "Held flat" : "Forecast", kind: "dash", color: flat ? T.faint : T.brand });
+    if (!flat) {
+      items.push({ label: "80% range", kind: "area", color: alpha(T.brand, 0.3) });
+      items.push({ label: "95% range", kind: "area", color: alpha(T.brand, 0.14) });
+    }
+    return items;
+  }
+
+  function buildKey(frame, items) {
+    if (!items || !items.length) return;
+    var ul = document.createElement("ul");
+    ul.className = "key chart-key";
+    items.forEach(function (it) {
+      var li = document.createElement("li"), i = document.createElement("i");
+      i.className = "k-" + it.kind;
+      i.style.setProperty("--k", it.color);
+      li.appendChild(i);
+      li.appendChild(document.createTextNode(it.label));
+      ul.appendChild(li);
+    });
+    frame.parentNode.insertBefore(ul, frame);
+  }
+
+  function buildToggle(gd, menu) {
+    var host = document.querySelector('[data-toggle-for="' + gd.id + '"]');
+    if (!host || !menu || !menu.buttons) return;
+    menu.buttons.forEach(function (b, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = NAMES[keyOf(b.label)] || b.label;
+      btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      btn.addEventListener("click", function () {
+        window.Plotly.restyle(gd, { visible: b.args[0].visible });
+        host.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+      });
+      host.appendChild(btn);
+    });
+    host.hidden = false;
+  }
+
+  function theme(frame) {
+    var gd = frame.querySelector(".plotly-graph-div");
+    if (!gd || !gd.data) throw new Error("figure missing");
+    var kind = frame.getAttribute("data-chart");
+    var l = gd.layout, d = gd.data;
+    var menu = l.updatemenus && l.updatemenus[0];
+    baseLayout(l, kind);
+    if (kind === "trend") styleTrend(gd, l, d);
+    var items = null;
+    if (kind === "mix") items = styleMix(gd, l, d);
+    if (kind === "dist") styleDist(gd, l, d);
+    if (kind === "forecast") items = styleForecast(gd, l, d, frame.getAttribute("data-mode") === "flat");
+    buildKey(frame, items);
+    return window.Plotly.react(gd, d, l, { displayModeBar: false, responsive: true }).then(function () {
+      if (kind === "trend") buildToggle(gd, menu);
+      frame.classList.add("is-ready");
+    });
+  }
+
+  function fail(frame) {
+    frame.classList.add("is-error");
+  }
+
+  var frames = document.querySelectorAll(".chart-frame");
+  if (!window.Plotly) {
+    frames.forEach(fail);
+    return;
+  }
+  frames.forEach(function (frame) {
+    try {
+      theme(frame).catch(function () { fail(frame); });
+    } catch (e) {
+      fail(frame);
+    }
+  });
+})();
+
+  </script>
+</body>
+</html>
